@@ -1,21 +1,117 @@
-MIT License
+import java.util.Scanner;
 
-Copyright (c) 2025 Juliana374
+/**
+ * Clase principal que contiene los métodos para resolver los problemas del taller
+ * y permite la interacción del usuario.
+ */
+public class Main {
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        // --- Calculadora de Metabolismo Basal ---
+        System.out.println("--- Calculadora de Metabolismo Basal ---");
+        System.out.println("Ingresa tus datos para calcular tu Metabolismo Basal.");
+        
+        System.out.print("Ingresa tu peso en kg (entre 20 y 300): ");
+        int peso = scanner.nextInt();
+        
+        System.out.print("Ingresa tu altura en cm (entre 100 y 250): ");
+        int altura = scanner.nextInt();
+        
+        System.out.print("Ingresa tu edad en años (entre 5 y 120): ");
+        int edad = scanner.nextInt();
+        scanner.nextLine();
+        
+        System.out.print("Ingresa tu sexo ('hombre' o 'mujer'): ");
+        String sexo = scanner.nextLine();
+        
+        int tmb = calcularMetabolismoBasal(peso, altura, edad, sexo);
+        System.out.println("Tu metabolismo basal es: " + tmb);
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+        System.out.println("--- Calculadora de Pago de Deuda ---");
+        System.out.println("Ingresa los datos para calcular los meses para pagar una deuda.");
+        
+        System.out.print("Ingresa el monto de la deuda inicial: ");
+        double deudaInicial = scanner.nextDouble();
+        
+        System.out.print("Ingresa la cantidad del pago mensual: ");
+        double pagoMensual = scanner.nextDouble();
+        
+        System.out.print("Ingresa la tasa de interés mensual (ej. 0,015 para 1.5%): ");
+        double tasaInteresMensual = scanner.nextDouble();
+        
+        int meses = calcularMesesParaPagarDeuda(deudaInicial, pagoMensual, tasaInteresMensual);
+        System.out.println("Se tardarán " + meses + " meses en pagar la deuda.");
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+        scanner.close();
+    }
+
+    /**
+     * Calcula la Tasa de Metabolismo Basal (TMB) de una persona.
+     * @param peso El peso de la persona en kilogramos.
+     * @param altura La altura de la persona en centímetros.
+     * @param edad La edad de la persona en años.
+     * @param sexo El sexo de la persona ("hombre" o "mujer").
+     * @return La TMB calculada como un entero.
+     */
+    public static int calcularMetabolismoBasal(int peso, int altura, int edad, String sexo) {
+        int tmb = 0;
+        if (sexo.equalsIgnoreCase("hombre")) {
+            tmb = (10 * peso) + (6 * altura) - (5 * edad) + 5;
+        } else if (sexo.equalsIgnoreCase("mujer")) {
+            tmb = (10 * peso) + (6 * altura) - (5 * edad) - 161;
+        }
+        return tmb;
+    }
+
+    /**
+     * Calcula la cantidad de meses que tomará pagar una deuda con pagos mensuales e intereses.
+     * @param deudaInicial La cantidad inicial de la deuda.
+     * @param pagoMensual La cantidad del pago mensual.
+     * @param tasaInteresMensual La tasa de interés mensual (por ejemplo, 0.015 para 1.5%).
+     * @return La cantidad de meses que tomará pagar la deuda como un entero.
+     */
+    public static int calcularMesesParaPagarDeuda(double deudaInicial, double pagoMensual, double tasaInteresMensual) {
+        double deudaRestante = deudaInicial;
+        int meses = 0;
+        
+        while (deudaRestante > 0) {
+            meses++;
+            if (pagoMensual > deudaRestante) {
+                pagoMensual = deudaRestante;
+            }
+            
+            deudaRestante = deudaRestante - pagoMensual;
+            
+            if (deudaRestante > 0) {
+                deudaRestante = deudaRestante + (deudaRestante * tasaInteresMensual);
+            }
+        }
+        return meses;
+    }
+}
+
+
+/**
+ 
+ * ----Respuestas a la sección teórica del taller de "Algoritmos y Programación I"-----
+ 
+ * 3. Sobre las variables en Java:
+ * - a) Una variable debe declararse con un tipo específico, como `int` o `String`. (Correcto, Java es un lenguaje tipado estáticamente).
+ * - c) Las variables almacenan datos en memoria durante la ejecución del programa. (Correcto, ese es su propósito principal).
+ 
+ * 4. ¿Cuál es el operador para comparar si dos valores son iguales en Java?
+ * - b) ==
+ 
+ * 5. Indique si las siguientes afirmaciones son verdaderas (V) o falsas (F):
+ * - a) El método `main` es el punto de entrada de un programa Java. ( V )
+ * - b) Un método `void` no devuelve ningún valor. ( V )
+ 
+ * 6. ¿Cuál es la afirmación correcta sobre los bucles `for` en Java?
+ * - La respuesta es la a) El bucle `for` puede inicializar una o más variables al inicio.**
+ 
+ * 7. En Java, ¿qué es un operador lógico y cuál es su función principal?
+ * - La respuesta es la b) Es un símbolo que se usa para tomar decisiones, combinando o negando expresiones booleanas.
+ 
+ */
